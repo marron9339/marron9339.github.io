@@ -87,7 +87,7 @@
         {
             background-color: rgb(119, 195, 223);
             color: rgb(255, 255, 255);
-            width: 24%;
+            width: 19%;
             text-align: center;
             margin: 0 auto;
             font-size: 36px;
@@ -100,7 +100,7 @@
         }
         .profile_wrap
         {
-            width: 500px;
+            width: 800px;
             margin-bottom: 20px;
             padding: 10px 10px 5px 10px;
         }
@@ -111,6 +111,15 @@
         .profile_wrap ul
         {
             margin-top: 10px;
+        }
+        .strengths_wrap
+        {
+            margin-bottom: 20px;
+            padding: 10px 10px 5px 10px;
+        }
+        .strengths_wrap li ul
+        {
+            margin-left: 10px;
         }
         .skills_wrap
         {
@@ -239,6 +248,7 @@
     <div class="top_list_wrap">
         <ul class="top_list">
             <a href="#profile"><li>Profile</li></a>
+            <a href="#strengths"><li>Strengths</li></a>
             <a href="#skills"><li>Skills</li></a>
             <a href="#works"><li>Works</li></a>
             <a href="#contact"><li>Contact</li></a>
@@ -246,13 +256,15 @@
     </div>
 
     <div class="content_main">
-        <h1 id="profile">Profile</h1>
+        <h1 id="profile">Profile　～プロフィール～</h1>
         <div class="profile_wrap">
             <img width="200" height="200" src="img/mine.jpg">
             <p>埼玉県出身のゲームプログラマー。</p>
             <p>東洋大学卒業後に1年のアルバイト期間を経て、<b>HAL東京の2年制ゲーム学科へ進学</b>。</p>
-            <p>その後、<b>株式会社セガに入社</b>。<b>UI/UX</b>・<b>シナリオシステム</b>・<b>マルチプラットフォーム対応</b>などを経験し今に至る。</p>
+            <p>その後、<b>株式会社セガに入社</b>。<b>UI/UX</b>・<b>シナリオシステム</b>・<b>マルチプラットフォーム対応</b>などを経験した。</p>
             <p>また、<b>後継の育成</b>にも興味があり、<b>新卒入社プログラマーの研修リーダー</b>を務め、<b>カリキュラムの調整</b>・<b>指導</b>などにも従事した。</p>
+            <p>セガで約8年ほど業務に関わった後、株式会社スパーク・クリエイティブに転職。</p>
+            <p>今に至る。</p>
 
             <ul>
                 <li>GitHub：<a href="https://github.com/marron9339" target="_blank">https://github.com/marron9339</a></li>
@@ -261,45 +273,79 @@
 
         <hr>
 
-        <h1 id="skills">Skills</h1>
+        <h1 id="strengths">Strengths　～私の強み～</h1>
+
+        <div class="strengths_wrap">
+            <h3>① UI/UXを意識した開発</h3>
+            <p>ユーザーが直感的に操作できるUIを意識し、仕様上の課題について改善提案も行ってきた。</p>
+
+            <h3>② 開発支援・業務改善</h3>
+            <p>マルチプラットフォーム対応やビルドエラー対応、アセット運用、自動生成環境の構築など、開発を効率化する業務にも携わった。</p>
+
+            <h3>③ 後進育成・チーム運営</h3>
+            <p><b>新人プログラマー研修のリーダー</b>として、<b>カリキュラム改善</b>や<b>進捗管理・指導</b>を担当した。<br/>
+            研修当時、問題となっていた「研修期間を大幅超過」に対して、カリキュラムやコードレビューの仕組みの変更などを行い改善した。</p>
+            <p>具体的には以下の施策を試みた。</p>
+            <ul>
+                <li>課題１つ１つの粒度が大きかったため、課題を細分化し、課題提出およびチェック作業をしやすくした
+                    <ul>
+                        <li>「球と長方体の衝突判定を行いなさい」という課題を<b>「球と面」「球と線」「球と点」</b>の3つの衝突判定の課題に分けて取り組んでもらった。</li>
+                    </ul>
+                </li>
+                    <li>バージョン管理ツールをSVNからGitに変更し、課題のチェックとゲーム制作を同時に進められるようにした。</li>
+                <li>GitHubでコードレビューを行うようにした。</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h1 id="skills">Skills　～スキルセット～</h1>
         <div class="skills_wrap">
             <table>
                 <tr>
                     <th>ツール</th>
-                    <th>スキルレベル</th>
                     <th>経験年数</th>
+                    <th>主な用途</th>
+                    <th>スキルレベル</th>
                 </tr>
                 <tr>
                     <td>C++</td>
-                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                     <td>約5年</td>
+                    <td>UI/UX、ゲームクライアント開発<br/>研修での指導(C++の基礎＆3D空間上の衝突判定)</td>
+                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                 </tr>
                 <tr>
                     <td>C#</td>
-                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                     <td>約5年</td>
+                    <td>UI/UX、ゲームクライアント開発</td>
+                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                 </tr>
                 <tr>
                     <td>Python</td>
-                    <td><span style="color: rgb(226, 176, 13);">★★</span>☆☆☆</td>
                     <td>約2年</td>
+                    <td>開発支援用のバッチ作成<br/>日々の業務の自動化</td>
+                    <td><span style="color: rgb(226, 176, 13);">★★</span>☆☆☆</td>
                 </tr>
                 <tr>
                     <td>Unity</td>
-                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                     <td>約5年</td>
+                    <td>UI/UX、ゲームクライアント開発<br/>カスタムエディターの実装<br/>uGUIのフォントシステム拡張(絵文字の追加)</td>
+                    <td><span style="color: rgb(226, 176, 13);">★★★★</span>☆</td>
                 </tr>
                 <tr>
                     <td>Unreal Engine</td>
-                    <td><span style="color: rgb(226, 176, 13);">★★</span>☆☆☆</td>
                     <td>約1年</td>
+                    <td>UI/UX、ゲームクライアント開発<br/>C++のコードとブループリントの分離</td>
+                    <td><span style="color: rgb(226, 176, 13);">★★</span>☆☆☆</td>
                 </tr>
             </table>
         </div>
 
         <hr>
 
-        <h1 id="works">Works</h1>
+        <h1 id="works">Works　～成果物～</h1>
+
+        <h2>株式会社スパーク・クリエイティブ</h2>
         
         <!-- 刃牙 THE STRONGEST PROOF -->
         <div class="works_warp">
@@ -344,6 +390,8 @@
             
         </div>
         
+        <h2>株式会社セガ</h2>
+
         <!-- プロサッカークラブをつくろう！2026 -->
         <div class="works_warp">
             <h3>プロサッカークラブをつくろう！2026</h3>
@@ -514,7 +562,7 @@
             <h3>ボーダーブレイクX Zero</h3>
             <dl>
                 <dt>開発期間
-                <dd>2025年05月 ～ 2025年11月
+                <dd>2016年08月 ～ 2016年12月
                 <dt>プラットフォーム
                 <dd>Android、iOS
                 <dt>体制
