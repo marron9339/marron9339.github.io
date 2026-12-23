@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米山美貴也のポートフォリオ | -連絡先-</title>
+
+	<!-- favicon -->
+	<link rel="icon" type="image/x-icon" href="/images/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/favicons/favicon-48x48.png">
+	<link rel="icon" href="/images/favicons/favicon.svg" sizes="any" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/images/favicons/apple-touch-icon.png">
+	<link rel="manifest" href="/images/favicons/manifest.webmanifest">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="css/common.css">
+    
+	<!-- jQuery -->
+	<script type="text/javascript" src="js/jquery.js"></script>
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/common.js"></script>
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="container">
+        <!-- 左側サイドバー -->
+        <div class="left">            
+        </div>
+
+        <!-- 中央メインコンテンツ -->
+        <div class="center">
+            <h1>連絡先</h1>
+            
+            <hr>
+
+        </div>
+
+        <!-- 右側サイドバー -->
+        <div class="right">
+			<!-- 目次の表示位置 -->
+			<div id="toc_area"></div>        
+        </div>
+    </div>
+    
+    <div id="footer"></div>
+
+    <script type="text/javascript">
+		$(function() {
+            // 目次を生成
+			$("#toc_area").append(createToc());
+			initTocFloating();
+
+            // 共通のヘッダーとフッターを読み込み
+            $("#header").load("header.html");
+            $("#footer").load("footer.html");
+		});
+	</script>
+</body>
+</html>
