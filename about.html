@@ -14,6 +14,11 @@
 	<link rel="apple-touch-icon" href="/images/favicons/apple-touch-icon.png">
 	<link rel="manifest" href="/images/favicons/manifest.webmanifest">
 
+    <!-- Google Fonts : Zen Maru Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+
 	<!-- CSS -->
 	<link rel="stylesheet" href="css/common.css">
     
@@ -40,8 +45,10 @@
 
         <!-- 右側サイドバー -->
         <div class="right">
-			<!-- 目次の表示位置 -->
-			<div id="toc_area"></div>        
+            <div class="contents_wraper">
+                <!-- 右側サイドバーの共通コンテンツ -->
+                <div id="right_contents"></div>
+            </div>
         </div>
     </div>
     
@@ -49,13 +56,10 @@
 
     <script type="text/javascript">
 		$(function() {
-            // 目次を生成
-			$("#toc_area").append(createToc());
-			initTocFloating();
-
-            // 共通のヘッダーとフッターを読み込み
+            // 共通のヘッダー、フッター、右側コンテンツを読み込み
             $("#header").load("header.html");
             $("#footer").load("footer.html");
+            $("#right_contents").load("right_contents.html");
 		});
 	</script>
 </body>
