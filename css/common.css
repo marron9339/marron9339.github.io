@@ -182,14 +182,16 @@ body {
 
 .center hr {
 	border: 4px dashed var(--base-color-50);
-	margin-top: 25px;
-	margin-bottom: 100px;
+	margin-top: 15px;
+	margin-bottom: 30px;
 }
 
 .center h1 {
 	text-align: center;
-	font-size: 50px;
+	font-size: 32px;
 	color: var(--base-color-20);
+	font-family: "Zen Maru Gothic", sans-serif;
+	margin: 5px;
 }
 
 .center h2 {
@@ -440,6 +442,63 @@ body {
 }
 
 /* About用 */
+.about_container {
+	margin: 10px;
+	width: 100%;
+	min-width: var(--center-min-width);
+	text-align: center;
+}
+
+.about_container h3::after {
+	content: "";
+	display: block;
+	height: 4px;
+	background: radial-gradient(circle, var(--base-color-50) 0%, var(--base-color-analogus2-80) 100%);
+}
+
+.about_container p {
+	margin: 5px 5px 15px 5px;
+}
+
+.about_container a:hover {
+	color: var(--base-color-60);
+}
+
+.about_container ul {
+	text-align: left;
+	margin-left: 2em;
+}
+
+.about_container #profile_name_text {
+	font-size: 140%;
+	font-family: "Zen Maru Gothic", sans-serif;
+	margin: 0;
+}
+
+.about_container .profile_text {
+	font-family: "Zen Maru Gothic", sans-serif;
+	margin: 0;
+}
+
+#profile_box {
+	border: solid 2px var(--base-color-50);
+
+}
+
+#profile_box hr {
+	border: 1px solid var(--base-color-40);
+	margin: 10px;
+}
+
+#profile_box p {
+	margin: 5px 0;
+}
+
+#profile_title {
+	margin-top: 5px;
+	font-size: 20px;
+	font-family: "Zen Maru Gothic", sans-serif;
+}
 
 /* Skills用 */
 .skills_overview_container {
