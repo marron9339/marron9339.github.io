@@ -8,9 +8,6 @@ function createToc() {
 		id: "page_toc"
 	});
 
-	// 目次タイトル
-	toc.append("<h2>目次</h2>");
-
 	// 目次の最上位リスト
 	const list = $("<ul>");
 
@@ -62,91 +59,6 @@ function createToc() {
 	toc.append(list);
 
 	return toc;
-
-}
-
-function initTocFloating() {
-
-	// 目次の配置場所
-	const area = $("#toc_area");
-
-	// 目次本体
-	const toc = $("#page_toc");
-
-	// 目次が存在しない場合は終了
-	if (area.length === 0 || toc.length === 0) {
-		return;
-	}
-
-	// フローティング開始位置
-	const startTop = area.offset().top;
-
-	// 画面上部からの距離
-	const topOffset = 20;
-
-	/**
-	 * スクロール時の処理
-	 */
-	function updateTocPosition() {
-
-		const scrollTop = $(window).scrollTop();
-
-		// フローティング開始前
-		if (scrollTop + topOffset < startTop) {
-
-			// 通常の配置に戻す
-			toc.css({
-				position: "static",
-				top: "",
-				left: "",
-				width: ""
-			});
-
-			// 元の領域の高さを解除
-			area.css({
-				height: ""
-			});
-
-		}
-		// フローティング開始後
-		else {
-
-			// 目次の高さを取得
-			const tocHeight = toc.outerHeight();
-
-			// 元の領域の高さを維持
-			area.css({
-				height: tocHeight
-			});
-
-			// 元の領域の位置と幅を取得
-			const areaOffset = area.offset();
-			const areaWidth = area.outerWidth();
-
-			// 目次を固定
-			toc.css({
-				position: "fixed",
-				top: topOffset,
-				left: areaOffset.left,
-				width: areaWidth
-			});
-
-		}
-
-	}
-
-	// スクロールイベント
-	$(window)
-		.off("scroll.tocFloating")
-		.on("scroll.tocFloating", updateTocPosition);
-
-	// ウィンドウサイズ変更時
-	$(window)
-		.off("resize.tocFloating")
-		.on("resize.tocFloating", updateTocPosition);
-
-	// 初回実行
-	updateTocPosition();
 
 }
 
