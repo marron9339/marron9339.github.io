@@ -520,5 +520,16 @@ body {
 }
 
 /* Works用 */
+.works_container {
+	margin: 10px;
+}
+
+.works_container p {
+	margin: 5px;
+}
+
+.works_container li {
+	margin-left: 2em;
+}
 
 /* Contact用 */

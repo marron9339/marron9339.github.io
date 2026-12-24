@@ -38,6 +38,150 @@
         <!-- 中央メインコンテンツ -->
         <div class="center">
             <h1>作品実績</h1>
+            <h2>株式会社スパーク・クリエイティブ</h2>
+            <div class="works_container">
+                <h3>刃牙 THE STRONGEST PROOF</h3>
+                <div id="baki_cards"></div>
+                <h4>開発期間</h4>
+                <p>2025年05月 ～ 2025年11月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>Android、iOS</p>
+
+                <h4>体制</h4>
+                <p>16名（自社メンバーのみ記載）</p>
+                <ul>
+                    <li>プログラマー：10名</li>
+                    <li>プランナー：3名</li>
+                    <li>デザイナー：3名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <p>UI/UX実装</p>
+
+            </div>
+            
+            <hr>
+
+            <h2>株式会社セガ</h2>
+            <div class="works_container">
+                <h3>プロサッカークラブをつくろう！2026</h3>
+                <div id="sakatsuku_cards"></div>
+                <h4>開発期間</h4>
+                <p>2024年04月 ～ 2024年12月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>Android、iOS、Steam、PS4、PS5</p>
+
+                <h4>体制</h4>
+                <p>5名（PS4/5移植チームのみ記載）</p>
+                <ul>
+                    <li>プログラマー：5名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <p>PS4/PS5環境への移植作業</p>
+                <ul>
+                    <li>PSプラットフォームでのビルド時エラー解消</li>
+                    <li>シェーダーの不具合解消</li>
+                    <li>アセットバンドル運用についての検討</li>
+                    <li>デイリーROMおよびアセットの自動生成環境の構築</li>
+                </ul>
+
+                <hr>
+                
+                <h3>ジェットセットラジオ リメイク</h3>
+                <h4>開発期間</h4>
+                <p>2022年06月 ～ 2023年03月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>PC</p>
+
+                <h4>体制</h4>
+                <p>100名</p>
+                <ul>
+                    <li>プログラマー：35名</li>
+                    <li>プランナー：30名</li>
+                    <li>デザイナー：35名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <p>UI/UX実装</p>
+
+                <hr>
+                
+                <h3>エラーゲームリセット</h3>
+                <div id="erage_cards"></div>
+                <h4>開発期間</h4>
+                <p>2020年04月 ～ 2022年03月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>Android、iOS</p>
+
+                <h4>体制</h4>
+                <p>30名</p>
+                <ul>
+                    <li>プロデューサー：1名</li>
+                    <li>ディレクター：1名</li>
+                    <li>プログラマー：7名</li>
+                    <li>プランナー：8名</li>
+                    <li>デザイナー：14名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <ul>
+                    <li>シナリオシステムの構築</li>
+                    <li>uGUIのテキストの拡張</li>
+                    <li>UI/UX実装</li>
+                </ul>
+
+                <hr>
+                
+                <h3>ボーダーブレイク PS4</h3>
+                <div id="bbps4_cards"></div>
+                <h4>開発期間</h4>
+                <p>2017年01月 ～ 2020年04月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>PS4</p>
+
+                <h4>体制</h4>
+                <p>50名</p>
+                <ul>
+                    <li>プロデューサー：1名</li>
+                    <li>ディレクター：1名</li>
+                    <li>プログラマー：10名</li>
+                    <li>プランナー：12名</li>
+                    <li>デザイナー：26名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <p>UI/UX実装</p>
+
+                <hr>
+                
+                <h3>ボーダーブレイクX Zero</h3>
+                <div id="bbac_cards"></div>
+                <h4>開発期間</h4>
+                <p>2016年08月 ～ 2016年12月</p>
+
+                <h4>プラットフォーム</h4>
+                <p>アーケード筐体</p>
+
+                <h4>体制</h4>
+                <p>20名</p>
+                <ul>
+                    <li>プロデューサー：1名</li>
+                    <li>ディレクター：1名</li>
+                    <li>プログラマー：8名</li>
+                    <li>プランナー：3名</li>
+                    <li>デザイナー：7名</li>
+                </ul>
+
+                <h4>作業内容</h4>
+                <p>UI/UX実装</p>
+
+            </div>
             
             <hr>
 
@@ -60,6 +204,47 @@
             $("#header").load("header.html");
             $("#footer").load("footer.html");
             $("#right_contents").load("right_contents.html");
+
+            // リンクカードを設定
+            const cards = [
+                {
+                    title: "刃牙 THE STRONGEST PROOF",
+                    url: "https://baki-tsp.com/",
+                    image: "images/works/baki.png",
+                    targetElement: "#baki_cards"
+                },
+                {
+                    title: "プロサッカークラブをつくろう！2026",
+                    url: "https://segafcchampions.sega.com/",
+                    image: "images/works/sakatsuku.webp",
+                    targetElement: "#sakatsuku_cards"
+                },
+                {
+                    title: "エラーゲームリセット",
+                    url: "https://errorgamereset.sega.com/",
+                    image: "images/works/erage.png",
+                    targetElement: "#erage_cards"
+                },
+                {
+                    title: "ボーダーブレイク PS4",
+                    url: "https://ps4.borderbreak.com/",
+                    image: "images/works/bbps4.png",
+                    targetElement: "#bbps4_cards"
+                },
+                {
+                    title: "ボーダーブレイクX Zero",
+                    url: "https://borderbreak.com/",
+                    image: "images/works/bbac.png",
+                    targetElement: "#bbac_cards"
+                },
+            ];
+
+            // リンクカードを並べる
+            cards.forEach(function(card) {
+                $(card.targetElement).append(
+                    createLinkCard(card)
+                );
+            });
 		});
 	</script>
 </body>
