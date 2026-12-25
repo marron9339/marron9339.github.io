@@ -1,3 +1,64 @@
+function loadHeader(id) {
+	$(id).load("header.html", function () {
+
+		const header = document.querySelector("#header");
+		const nav = header.querySelector("nav");
+
+		// ナビゲーションの元の表示位置
+		const fixedThreshold =
+			nav.getBoundingClientRect().top + window.scrollY;
+
+		// 固定時のレイアウト崩れを防ぐスペーサー
+		let placeholder = null;
+
+		function updateHeader() {
+
+			if (window.scrollY >= fixedThreshold) {
+
+				if (!nav.classList.contains("is-fixed")) {
+
+					// ナビゲーションの高さを取得
+					const navHeight = nav.offsetHeight;
+
+					// 元の位置にスペーサーを配置
+					placeholder = document.createElement("div");
+					placeholder.style.height = navHeight + "px";
+
+					nav.parentNode.insertBefore(placeholder, nav);
+
+					// ナビゲーションを固定
+					nav.classList.add("is-fixed");
+				}
+
+			} else {
+
+				if (nav.classList.contains("is-fixed")) {
+
+					// 固定を解除
+					nav.classList.remove("is-fixed");
+
+					// スペーサーを削除
+					if (placeholder) {
+						placeholder.remove();
+						placeholder = null;
+					}
+				}
+			}
+		}
+
+		// スクロールイベント
+		window.addEventListener("scroll", updateHeader, {
+			passive: true
+		});
+
+		// 読み込み時にも現在位置を確認
+		updateHeader();
+	});
+}
+function loadFooter(id) {
+	$(id).load("footer.html");
+}
+
 /**
  * 目次を作成する
  */
