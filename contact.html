@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>米山美貴也のポートフォリオ | -連絡先-</title>
+    <title>米山美貴也のポートフォリオ | -お問い合わせ-</title>
 
 	<!-- favicon -->
 	<link rel="icon" type="image/x-icon" href="/images/favicons/favicon.ico">
@@ -37,18 +37,98 @@
 
         <!-- 中央メインコンテンツ -->
         <div class="center">
-            <h1>連絡先</h1>
+            <h1>お問い合わせ</h1>
             
             <hr>
+
+            <section class="contact_container">
+
+                <p class="contact_intro">
+                    ご質問・ご相談・ご感想などがございましたら、
+                    以下のフォームよりお気軽にご連絡ください。
+                </p>
+
+                <form id="contact_form" class="contact_form">
+
+                    <!-- お名前 -->
+                    <div class="contact_form_item">
+                        <label for="contact_name">
+                            お名前 <span class="contact_required">必須</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="contact_name"
+                            name="name"
+                            placeholder="例：山田 太郎"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <!-- メールアドレス -->
+                    <div class="contact_form_item">
+                        <label for="contact_email">
+                            メールアドレス <span class="contact_required">必須</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="contact_email"
+                            name="email"
+                            placeholder="例：example@gmail.com"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+
+                    <!-- お問い合わせ内容 -->
+                    <div class="contact_form_item">
+                        <label for="contact_message">
+                            お問い合わせ内容 <span class="contact_required">必須</span>
+                        </label>
+                        <textarea
+                            id="contact_message"
+                            name="message"
+                            rows="8"
+                            placeholder="お問い合わせ内容を入力してください。"
+                            maxlength="5000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- スパム対策用（通常は入力しない項目） -->
+                    <div class="contact_honeypot" aria-hidden="true">
+                        <label for="contact_website">ウェブサイト</label>
+                        <input
+                            type="text"
+                            id="contact_website"
+                            name="website"
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <!-- 送信ボタン -->
+                    <div class="contact_form_actions">
+                        <button type="submit" id="contact_submit">
+                            送信する
+                        </button>
+                    </div>
+
+                    <!-- 送信結果 -->
+                    <p id="contact_status" class="contact_status" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <p class="contact_note">
+                    ※ 入力いただいた情報は、お問い合わせへの返信以外の目的には使用しません。
+                </p>
+
+            </section>
 
         </div>
 
         <!-- 右側サイドバー -->
         <div class="right">
-            <div class="contents_wraper">
-                <!-- 右側サイドバーの共通コンテンツ -->
-                <div id="right_contents"></div>
-            </div>
         </div>
     </div>
     

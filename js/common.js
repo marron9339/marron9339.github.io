@@ -519,4 +519,88 @@ $(function() {
 			setTimeout(() => { btn.textContent = origin; btn.classList.remove('is-copied'); }, 2000);
 		});
 	});
+
+	/**
+	 * お問い合わせフォームの送信処理
+	 */
+	const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxrsiCeCzOML5aCZxU5p8B2ops42MU9g5jp7EjRs4OQR4-NuPEIWToBhRyz2agXh33XEg/exec";
+
+	/**
+	 * お問い合わせフォーム
+	 */
+	$("#contact_form").on("submit", async function(event) {
+
+		event.preventDefault();
+
+		const $form = $(this);
+		const $button = $("#contact_submit");
+		const $status = $("#contact_status");
+
+		// 入力値
+		const name = $("#contact_name").val().trim();
+		const email = $("#contact_email").val().trim();
+		const message = $("#contact_message").val().trim();
+		const website = $("#contact_website").val().trim();
+
+		// 表示を初期化
+		$status
+			.removeClass("is-success is-error")
+			.text("");
+
+		// 必須項目チェック
+		if (!name || !email || !message) {
+			$status
+				.addClass("is-error")
+				.text("必須項目を入力してください。");
+			return;
+		}
+
+		// GASのURLチェック
+		if (GAS_WEB_APP_URL === "ここにGASのウェブアプリURLを設定") {
+			$status
+				.addClass("is-error")
+				.text("送信先が設定されていません。");
+			return;
+		}
+
+		// 二重送信防止
+		$button.prop("disabled", true).text("送信中...");
+
+		try {
+
+			const params = new URLSearchParams({
+				name: name,
+				email: email,
+				message: message,
+				website: website
+			});
+
+			await fetch(GAS_WEB_APP_URL, {
+				method: "POST",
+				mode: "no-cors",
+				body: params
+			});
+
+			// リクエスト送信後の表示
+			$status
+				.addClass("is-success")
+				.text("送信リクエストを送信しました。ありがとうございます。");
+
+			$form[0].reset();
+
+		} catch (error) {
+
+			console.error("お問い合わせ送信エラー:", error);
+
+			$status
+				.addClass("is-error")
+				.text("送信できませんでした。時間をおいて再度お試しください。");
+
+		} finally {
+
+			$button.prop("disabled", false).text("送信する");
+
+		}
+	});
+
 });

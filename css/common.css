@@ -1137,3 +1137,165 @@ body {
 }
 
 /* Contact用 */
+.contact_container {
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto 40px;
+    box-sizing: border-box;
+}
+
+/* 説明文 */
+.contact_intro {
+    margin-bottom: 25px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* フォーム */
+.contact_form {
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid var(--base-color-80);
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 各入力項目 */
+.contact_form_item {
+    margin-bottom: 25px;
+}
+
+/* ラベル */
+.contact_form_item label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--base-color-20);
+}
+
+/* 必須ラベル */
+.contact_required {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background-color: var(--base-color-50);
+    color: #ffffff;
+    font-size: 11px;
+}
+
+/* 入力欄・テキストエリア */
+.contact_form_item input,
+.contact_form_item textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+
+    border: 1px solid var(--base-color-80);
+    border-radius: 5px;
+
+    background-color: #ffffff;
+    color: var(--base-color-10);
+
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* テキストエリア */
+.contact_form_item textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.7;
+}
+
+/* フォーカス時 */
+.contact_form_item input:focus,
+.contact_form_item textarea:focus {
+    outline: none;
+    border-color: var(--base-color-50);
+    box-shadow: 0 0 0 3px var(--base-color-90);
+}
+
+/* 送信ボタン */
+.contact_form_actions {
+    text-align: center;
+}
+
+.contact_form_actions button {
+    width: 200px;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    background-color: var(--base-color-50);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.contact_form_actions button:hover {
+    background-color: var(--base-color-40);
+    transform: translateY(-2px);
+}
+
+.contact_form_actions button:disabled {
+    background-color: var(--base-color-80);
+    cursor: wait;
+    transform: none;
+}
+
+/* 送信結果 */
+.contact_status {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.contact_status.is-success {
+    color: #477B53;
+}
+
+.contact_status.is-error {
+    color: #c0392b;
+}
+
+/* 注意書き */
+.contact_note {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--base-color-30);
+}
+
+/* スパム対策用の入力欄は非表示 */
+.contact_honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 600px) {
+
+    .contact_container {
+        width: 95%;
+    }
+
+    .contact_form {
+        padding: 20px 15px;
+    }
+
+    .contact_form_actions button {
+        width: 100%;
+    }
+}
