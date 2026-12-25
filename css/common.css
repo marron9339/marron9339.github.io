@@ -500,6 +500,551 @@ body {
 	font-family: "Zen Maru Gothic", sans-serif;
 }
 
+/**
+ * Aboutの経歴用
+ */
+
+ #experience_list {
+	margin-left: -10px;
+ }
+
+/* ========================================
+   経歴全体
+======================================== */
+
+.work_experience {
+    /* カラー設定 */
+    --experience-bg: #ffffff;
+    --experience-text: var(--base-color-10);
+    --experience-sub-text: var(--base-color-30);
+    --experience-border: var(--base-color-90);
+    --experience-line: var(--base-color-60);
+
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    color: var(--experience-text);
+}
+
+.work_experience h2 {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.work_experience h2 span {
+    font-size: 13px;
+    color: var(--base-color-40);
+    margin-left: 8px;
+}
+
+
+/* ========================================
+   タイムライン全体
+======================================== */
+
+.experience_timeline {
+    width: 100%;
+}
+
+
+/* ========================================
+   会社グループ
+======================================== */
+
+.experience_company_group {
+    position: relative;
+
+    margin-bottom: 28px;
+    padding: 28px 32px;
+
+    background: var(--experience-bg);
+
+    border: 1px solid var(--experience-border);
+    border-radius: 14px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 12px rgba(40, 25, 70, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.experience_company_group:last-child {
+    margin-bottom: 0;
+}
+
+.experience_company_group:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 18px rgba(40, 25, 70, 0.13);
+}
+
+
+/* ========================================
+   会社ヘッダー
+======================================== */
+
+.experience_company_header {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 16px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--experience-border);
+}
+
+
+/* 会社アイコン */
+.experience_company_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: var(--base-color-90);
+    color: var(--base-color-40);
+
+    font-size: 20px;
+}
+
+
+/* 会社情報 */
+.experience_company_info {
+    min-width: 0;
+    text-align: left;
+}
+
+.experience_company_name {
+    font-size: 18px;
+    font-weight: bold;
+
+    color: var(--base-color-10);
+}
+
+
+/* 在籍期間 */
+.experience_company_period {
+    margin-top: 5px;
+
+    font-size: 13px;
+    color: var(--experience-sub-text);
+}
+
+
+/* 在籍状態 */
+.experience_company_status {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.experience_company_status:empty {
+    display: none;
+}
+
+
+/* ========================================
+   履歴タイムライン
+======================================== */
+
+.experience_history {
+    position: relative;
+
+    margin-top: 24px;
+    margin-left: 12px;
+
+    padding-left: 36px;
+}
+
+
+/* タイムラインの縦線 */
+.experience_history::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    bottom: 12px;
+    left: 12px;
+
+    width: 2px;
+
+    background: var(--experience-line);
+}
+
+
+/* ========================================
+   履歴項目
+======================================== */
+
+.experience_item {
+    position: relative;
+
+    display: block;
+
+    margin-bottom: 28px;
+    padding: 0;
+
+    text-align: left;
+}
+
+.experience_item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   履歴アイコン
+======================================== */
+
+.experience_item_icon {
+    position: absolute;
+
+    top: 0;
+    left: -36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    border: 2px solid var(--base-color-60);
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: var(--base-color-40);
+
+    font-size: 12px;
+
+    box-sizing: border-box;
+    z-index: 1;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* ========================================
+   履歴内容
+======================================== */
+
+.experience_item_content {
+    min-width: 0;
+    text-align: left;
+}
+
+
+/* タイトル */
+.experience_item_title {
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    color: var(--base-color-10);
+}
+
+
+/* 種別ラベル */
+.experience_type {
+    display: inline-block;
+
+    padding: 4px 10px;
+    margin-bottom: 8px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+
+/* 期間 */
+.experience_item_period {
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    color: var(--experience-sub-text);
+}
+
+
+/* 説明文 */
+.experience_item_description {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--base-color-20);
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   種別ごとの色
+======================================== */
+
+/* 入社 */
+.experience_item_icon[data-type="join"] {
+    border-color: #72A77D;
+    background: #E4F1E7;
+    color: #477B53;
+}
+
+.experience_type[data-type="join"] {
+    background: #E4F1E7;
+    color: #477B53;
+}
+
+
+/* 退職 */
+.experience_item_icon[data-type="resignation"],
+.experience_item_icon[data-type="leave"] {
+    border-color: var(--base-color-50);
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+.experience_type[data-type="resignation"],
+.experience_type[data-type="leave"] {
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+
+/* 転職 */
+.experience_item_icon[data-type="job-change"] {
+    border-color: var(--base-color-analogus2-50);
+    background: var(--base-color-analogus2-90);
+    color: var(--base-color-analogus2-30);
+}
+
+.experience_type[data-type="job-change"] {
+    background: var(--base-color-analogus2-90);
+    color: var(--base-color-analogus2-30);
+}
+
+
+/* 開発 */
+.experience_item_icon[data-type="development"] {
+    border-color: var(--base-color-60);
+    background: var(--base-color-90);
+    color: var(--base-color-40);
+}
+
+.experience_type[data-type="development"] {
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+
+/* 研修 */
+.experience_item_icon[data-type="training"] {
+    border-color: var(--accent-color-50);
+    background: hsl(80, 40%, 92%);
+    color: var(--accent-color-40);
+}
+
+.experience_type[data-type="training"] {
+    background: hsl(80, 40%, 92%);
+    color: var(--accent-color-40);
+}
+
+
+/* 休職 */
+.experience_item_icon[data-type="leave-of-absence"] {
+    border-color: var(--base-color-analogus1-50);
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+.experience_type[data-type="leave-of-absence"] {
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+
+/* その他 */
+.experience_item_icon[data-type="other"] {
+    border-color: var(--base-color-analogus1-50);
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+.experience_type[data-type="other"] {
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+
+/* ========================================
+   履歴アイコンのホバー
+======================================== */
+
+.experience_item:hover .experience_item_icon {
+    background: var(--base-color-50);
+    color: #ffffff;
+}
+
+
+/* ========================================
+   現在の状況
+======================================== */
+
+.experience_current_status {
+    margin-top: 20px;
+
+    border: 1px solid var(--base-color-60);
+    background: var(--base-color-90);
+}
+
+
+/* 現在の状況アイコン */
+.experience_current_status .experience_company_icon {
+    background: var(--base-color-50);
+    color: #ffffff;
+}
+
+
+/* 現在の状況ステータス */
+.experience_current_status .experience_company_status {
+    background: var(--accent-color-60);
+    color: var(--base-color-10);
+}
+
+
+/* 現在の状況の説明 */
+.experience_current_status > .experience_item_description {
+    margin: 20px 0 20px 64px;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* 経歴全体 */
+    .work_experience {
+        padding: 10px;
+    }
+
+
+    /* 会社グループ */
+    .experience_company_group {
+        padding: 20px 16px;
+        margin-bottom: 20px;
+    }
+
+
+    /* 会社ヘッダー */
+    .experience_company_header {
+        grid-template-columns: 38px minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+
+    /* 会社アイコン */
+    .experience_company_icon {
+        width: 36px;
+        height: 36px;
+
+        font-size: 16px;
+    }
+
+
+    /* 会社名 */
+    .experience_company_name {
+        font-size: 16px;
+    }
+
+
+    /* 在籍状態 */
+    .experience_company_status {
+        grid-column: 2;
+        justify-self: start;
+
+        padding: 4px 10px;
+
+        font-size: 11px;
+    }
+
+
+    /* タイムライン */
+    .experience_history {
+        margin-left: 8px;
+        padding-left: 32px;
+    }
+
+    .experience_history::before {
+        left: 10px;
+    }
+
+
+    /* 履歴アイコン */
+    .experience_item_icon {
+        left: -32px;
+
+        width: 24px;
+        height: 24px;
+
+        font-size: 11px;
+    }
+
+
+    /* 履歴タイトル */
+    .experience_item_title {
+        font-size: 15px;
+    }
+
+
+    /* 履歴期間 */
+    .experience_item_period {
+        font-size: 12px;
+    }
+
+
+    /* 履歴説明 */
+    .experience_item_description {
+        font-size: 13px;
+    }
+
+
+    /* 現在の状況 */
+    .experience_current_status > .experience_item_description {
+        margin: 20px 0 20px 0;
+    }
+}
+
 /* Skills用 */
 .skills_overview_container {
 	width: 100%;
