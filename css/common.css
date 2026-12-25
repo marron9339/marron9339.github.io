@@ -1,0 +1,2045 @@
+
+:root {
+    /* ========================================
+       メインカラー
+    ======================================== */
+    --base-color-90: hsl(260, 40%, 90%);
+    --base-color-80: hsl(260, 40%, 80%);
+    --base-color-70: hsl(260, 40%, 70%);
+    --base-color-60: hsl(260, 40%, 60%);
+    --base-color-50: hsl(260, 40%, 50%);
+    --base-color-40: hsl(260, 40%, 40%);
+    --base-color-30: hsl(260, 40%, 30%);
+    --base-color-20: hsl(260, 40%, 20%);
+    --base-color-10: hsl(260, 40%, 10%);
+
+    /* ========================================
+       近似色1
+    ======================================== */
+    --base-color-analogus1-90: hsl(290, 40%, 90%);
+    --base-color-analogus1-60: hsl(290, 40%, 60%);
+    --base-color-analogus1-50: hsl(290, 40%, 50%);
+    --base-color-analogus1-40: hsl(290, 40%, 40%);
+    --base-color-analogus1-10: hsl(290, 40%, 10%);
+
+    /* ========================================
+       近似色2
+    ======================================== */
+    --base-color-analogus2-90: hsl(230, 40%, 90%);
+    --base-color-analogus2-80: hsl(230, 40%, 80%);
+    --base-color-analogus2-70: hsl(230, 40%, 70%);
+    --base-color-analogus2-60: hsl(230, 40%, 60%);
+    --base-color-analogus2-50: hsl(230, 40%, 50%);
+    --base-color-analogus2-40: hsl(230, 40%, 40%);
+    --base-color-analogus2-30: hsl(230, 40%, 30%);
+    --base-color-analogus2-20: hsl(230, 40%, 20%);
+    --base-color-analogus2-10: hsl(230, 40%, 10%);
+
+    /* ========================================
+       補色
+    ======================================== */
+    --accent-color-60: hsl(80, 40%, 60%);
+    --accent-color-50: hsl(80, 40%, 50%);
+    --accent-color-40: hsl(80, 40%, 40%);
+
+    /* ========================================
+       コンテンツの幅
+    ======================================== */
+    --center-width: 60%;
+    --center-min-width: 600px;
+    --left-width: 20%;
+    --left-min-width: 100px;
+    --right-width: 20%;
+    --right-min-width: 100px;
+}
+
+
+/* ========================================
+   共通設定
+======================================== */
+
+* {
+    padding: 0;
+    margin: 0;
+    color: var(--base-color-10);
+}
+
+body {
+    background-color: var(--base-color-analogus2-90);
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+#header {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    text-align: center;
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(40, 25, 70, 0.12);
+}
+
+/* ヘッダー内部 */
+#header .header_inner {
+    width: 100%;
+}
+
+/* 既存の左右領域 */
+#header .left,
+#header .right {
+    display: none;
+}
+
+/* 中央領域 */
+#header .center {
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+/* リンク共通 */
+#header a {
+    text-decoration: none;
+}
+
+/* サイトタイトル */
+#header #top-botton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 22px 15px 20px;
+
+    background: linear-gradient(
+        135deg,
+        var(--base-color-20),
+        var(--base-color-40)
+    );
+
+    transition: background 0.3s ease;
+}
+
+/* タイトルホバー */
+#header #top-botton:hover {
+    background: linear-gradient(
+        135deg,
+        var(--base-color-30),
+        var(--base-color-50)
+    );
+}
+
+/* サイト名 */
+#header #top-botton #title-text {
+    margin: 0;
+    color: #ffffff;
+
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* 英語サブタイトル */
+#header #top-botton p:not(#title-text) {
+    margin-top: 5px;
+    color: var(--base-color-90);
+
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+}
+
+
+/* ========================================
+   ヘッダーナビゲーション
+======================================== */
+
+#header nav {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    padding: 10px 15px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+}
+
+/* メニュー一覧 */
+#header nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    max-width: 1100px;
+
+    gap: 8px;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+    background: transparent;
+}
+
+/* メニュー項目 */
+#header nav li {
+    flex: 1;
+    min-width: 110px;
+
+    padding: 0;
+    background: transparent;
+}
+
+/* メニューリンク */
+#header nav li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 8px 12px;
+    box-sizing: border-box;
+
+    border-radius: 6px;
+
+    background-color: var(--base-color-90);
+    color: var(--base-color-30);
+
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* ホバー */
+#header nav li a:hover {
+    background-color: var(--base-color-50);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* キーボード操作時 */
+#header nav li a:focus-visible {
+    outline: 3px solid var(--accent-color-60);
+    outline-offset: 3px;
+}
+
+/* スクロール時のナビゲーション固定 */
+#header nav.is-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(40, 25, 70, 0.15);
+}
+
+
+/* ========================================
+   ヘッダー：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    #header #top-botton {
+        padding: 18px 10px;
+    }
+
+    #header #top-botton #title-text {
+        font-size: 25px;
+    }
+
+    #header #top-botton p:not(#title-text) {
+        font-size: 11px;
+    }
+
+    #header nav {
+        padding: 8px;
+    }
+
+    #header nav ul {
+        gap: 6px;
+    }
+
+    #header nav li {
+        flex: 1 1 calc(33.333% - 6px);
+        min-width: 0;
+    }
+
+    #header nav li a {
+        min-height: 38px;
+        padding: 7px 5px;
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   フッター
+======================================== */
+
+#footer {
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        var(--base-color-30),
+        var(--base-color-50)
+    );
+
+    color: #ffffff;
+}
+
+/* フッター内部 */
+#footer .bottom_wrap {
+    width: 100%;
+    max-width: 1200px;
+
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 35px 20px 20px;
+}
+
+/* サイトタイトル */
+#footer .footer_title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#footer .footer_title p {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+#footer .footer_title span {
+    color: var(--base-color-90);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+}
+
+/* フッターナビゲーション */
+#footer .footer_nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px 25px;
+
+    padding: 0;
+    margin: 0 0 25px;
+
+    list-style: none;
+}
+
+#footer .footer_nav a {
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+#footer .footer_nav a:hover {
+    opacity: 0.7;
+}
+
+/* フッター最下部 */
+#footer .footer_bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#footer .footer_bottom p,
+#footer .page_top {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+#footer .page_top {
+    text-decoration: none;
+}
+
+#footer .page_top:hover {
+    opacity: 0.7;
+}
+
+
+/* ========================================
+   フッター：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    #footer .bottom_wrap {
+        padding: 25px 15px 15px;
+    }
+
+    #footer .footer_nav ul {
+        gap: 12px 18px;
+    }
+
+    #footer .footer_nav a {
+        font-size: 12px;
+    }
+
+    #footer .footer_bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* ========================================
+   右側サイドバー
+======================================== */
+
+.right h4 {
+    font-size: 110%;
+    position: relative;
+    padding-left: 25px;
+}
+
+.right h4::before {
+    position: absolute;
+    content: '';
+    bottom: -3px;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border: none;
+    border-left: solid 15px transparent;
+    border-bottom: solid 15px var(--base-color-50);
+}
+
+.right h4::after {
+    position: absolute;
+    content: '';
+    bottom: -3px;
+    left: 10px;
+    right: 0;
+
+    border-bottom: solid 3px var(--base-color-50);
+}
+
+
+/* ========================================
+   画面レイアウト
+======================================== */
+
+.container {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    background-color: #ffffff;
+}
+
+.left {
+    width: var(--left-width);
+    min-width: var(--left-min-width);
+    position: relative;
+}
+
+.right {
+    width: var(--right-width);
+    min-width: var(--right-min-width);
+    position: relative;
+}
+
+.center {
+    margin: 0 auto;
+    width: var(--center-width);
+    min-width: var(--center-min-width);
+}
+
+.contents_wraper {
+    margin: 5px;
+}
+
+
+/* ========================================
+   共通コンテンツ
+======================================== */
+
+.center hr {
+    border: 4px dashed var(--base-color-50);
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.center h1 {
+    text-align: center;
+    font-size: 32px;
+    color: var(--base-color-20);
+    font-family: "Zen Maru Gothic", sans-serif;
+    margin: 5px;
+}
+
+.center h2 {
+    padding: 0.5em;
+    color: var(--base-color-40);
+    background: var(--base-color-90);
+    border-left: solid 5px var(--base-color-50);
+}
+
+.center h3 {
+    position: relative;
+    padding: 0.25em 0;
+}
+
+.center h3::after {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(
+        to right,
+        var(--base-color-50),
+        transparent
+    );
+}
+
+.center h4 {
+    font-size: 120%;
+    color: var(--base-color-40);
+    border-bottom: dashed 3px var(--base-color-50);
+}
+
+.center h5 {
+    font-size: 110%;
+    position: relative;
+    padding-left: 25px;
+}
+
+.center h5::before {
+    position: absolute;
+    content: '';
+    bottom: -3px;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border: none;
+    border-left: solid 15px transparent;
+    border-bottom: solid 15px var(--base-color-50);
+}
+
+.center h5::after {
+    position: absolute;
+    content: '';
+    bottom: -3px;
+    left: 10px;
+    right: 0;
+
+    border-bottom: solid 3px var(--base-color-50);
+}
+
+.center strong {
+    color: var(--base-color-analogus1-40);
+}
+
+.center table {
+    border-collapse: collapse;
+}
+
+.center_item {
+    display: flex;
+    justify-content: center;
+    max-width: 1000px;
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   目次
+======================================== */
+
+#toc_area {
+    box-sizing: border-box;
+    margin: 10px;
+}
+
+#page_toc {
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 30px;
+    background-color: #f8f8f8;
+}
+
+#page_toc h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+#page_toc ul {
+    margin-left: 1em;
+}
+
+#page_toc li {
+    margin-bottom: 5px;
+    font-size: 90%;
+}
+
+#page_toc a {
+    color: var(--base-color-30);
+    text-decoration: none;
+}
+
+#page_toc a:hover {
+    text-decoration: underline var(--base-color-30) 1px;
+}
+
+
+/* ========================================
+   タイトル付きボックス
+======================================== */
+
+.topic_box {
+    position: relative;
+    margin: 2em 0;
+    padding: 0.5em 1em;
+
+    border: solid 3px #ee8d1f;
+
+    width: 80%;
+    max-width: 800px;
+}
+
+.topic_box .box_title {
+    font-family: Quicksand, sans-serif;
+    vertical-align: middle;
+
+    position: absolute;
+    display: inline-block;
+    top: -27px;
+    left: -3px;
+
+    padding: 0 9px;
+    height: 25px;
+    line-height: 25px;
+
+    font-size: 17px;
+
+    background: #ee8d1f;
+    color: #ffffff;
+
+    font-weight: bold;
+    border-radius: 5px 5px 0 0;
+}
+
+.topic_box p {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ========================================
+   カウンタースタイル
+======================================== */
+
+@counter-style maru {
+    system: fixed;
+    symbols:
+        "①" "②" "③" "④" "⑤"
+        "⑥" "⑦" "⑧" "⑨" "⑩"
+        "⑪" "⑫" "⑬" "⑭" "⑮"
+        "⑯" "⑰" "⑱" "⑲" "⑳";
+    suffix: " ";
+}
+
+@counter-style kome {
+    system: fixed;
+    symbols: "※";
+    suffix: " ";
+}
+
+
+/* ========================================
+   リンクカード
+======================================== */
+
+.card_wrap {
+    margin-left: 20px;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.card_link {
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    width: 620px;
+    max-width: 100%;
+    height: 120px;
+
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+
+    background-color: #ffffff;
+    text-decoration: none;
+}
+
+.card_content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    width: 100%;
+    padding: 16px;
+}
+
+.card_title {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+
+    max-height: 48px;
+    line-height: 1.4;
+
+    color: #333333;
+    text-align: left;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.card_url {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+}
+
+.card_url_icon_wrap {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.card_url_icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 100%;
+    max-height: 100%;
+    width: 20px;
+}
+
+.card_url_text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #757575;
+    font-size: 12px;
+    text-align: left;
+}
+
+.card_image_wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.card_image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    object-fit: cover;
+    min-height: 100%;
+    min-width: 100%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* ========================================
+   HOMEページ
+======================================== */
+
+.home_contents {
+    padding-top: 30px;
+    padding-bottom: 50px;
+}
+
+/* トップページ紹介 */
+.home_intro {
+    margin: 20px 0 55px;
+    text-align: center;
+}
+
+.home_intro h1 {
+    margin-bottom: 15px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.home_intro p {
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+/* リンクカード一覧 */
+.home_navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* カード本体 */
+.home_card {
+    display: block;
+    overflow: hidden;
+
+    border-radius: 10px;
+    background-color: #ffffff;
+
+    color: inherit;
+    text-decoration: none;
+
+    box-shadow: 0 3px 12px rgba(40, 25, 70, 0.15);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.home_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(40, 25, 70, 0.22);
+}
+
+/* 画像・タイトル表示部分 */
+.home_card_visual {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    min-height: 150px;
+    padding: 15px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--base-color-80),
+        var(--base-color-50)
+    );
+}
+
+/* カードごとの背景色 */
+.home_card_visual.career {
+    background: linear-gradient(135deg, #819baf, #c4d5dc);
+}
+
+.home_card_visual.work {
+    background: linear-gradient(135deg, #587f91, #a4c6c5);
+}
+
+.home_card_visual.skill {
+    background: linear-gradient(135deg, #8b9b78, #cbd3a9);
+}
+
+.home_card_visual.about {
+    background: linear-gradient(135deg, #a68c9d, #d7c4d0);
+}
+
+.home_card_visual.contact {
+    background: linear-gradient(135deg, #b58e70, #e0c6a5);
+}
+
+/* 画像を設定した場合 */
+.home_card_visual img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* タイトル */
+.home_card_title {
+    position: relative;
+    z-index: 1;
+
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* カード下部 */
+.home_card_caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 48px;
+    padding: 10px 15px;
+
+    box-sizing: border-box;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.home_card_arrow {
+    color: var(--base-color-50);
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.home_card:hover .home_card_arrow {
+    transform: translateX(5px);
+}
+
+/* キーボード操作時 */
+.home_card:focus-visible {
+    outline: 3px solid var(--accent-color-60);
+    outline-offset: 4px;
+}
+
+/* HOME：タブレット */
+@media screen and (max-width: 1000px) {
+
+    .home_navigation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* HOME：スマートフォン */
+@media screen and (max-width: 600px) {
+
+    .home_intro {
+        margin: 10px 0 35px;
+    }
+
+    .home_intro h1 {
+        font-size: 28px;
+    }
+
+    .home_navigation {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .home_card_visual {
+        min-height: 130px;
+    }
+
+    .home_card_title {
+        font-size: 22px;
+    }
+}
+
+
+/* ========================================
+   Aboutページ
+======================================== */
+
+.about_container {
+    margin: 10px;
+    width: 100%;
+    min-width: var(--center-min-width);
+    text-align: center;
+}
+
+.about_container h3::after {
+    content: "";
+    display: block;
+    height: 4px;
+
+    background: radial-gradient(
+        circle,
+        var(--base-color-50) 0%,
+        var(--base-color-analogus2-80) 100%
+    );
+}
+
+.about_container p {
+    margin: 5px 5px 15px 5px;
+}
+
+.about_container a:hover {
+    color: var(--base-color-60);
+}
+
+.about_container ul {
+    text-align: left;
+    margin-left: 2em;
+}
+
+.about_container #profile_name_text {
+    font-size: 140%;
+    font-family: "Zen Maru Gothic", sans-serif;
+    margin: 0;
+}
+
+.about_container .profile_text {
+    font-family: "Zen Maru Gothic", sans-serif;
+    margin: 0;
+}
+
+#profile_box {
+    border: solid 2px var(--base-color-50);
+}
+
+#profile_box hr {
+    border: 1px solid var(--base-color-40);
+    margin: 10px;
+}
+
+#profile_box p {
+    margin: 5px 0;
+}
+
+#profile_title {
+    margin-top: 5px;
+    font-size: 20px;
+    font-family: "Zen Maru Gothic", sans-serif;
+}
+
+
+/* ========================================
+   About：経歴
+======================================== */
+
+#experience_list {
+    margin-left: -10px;
+}
+
+
+/* ========================================
+   経歴全体
+======================================== */
+
+.work_experience {
+    --experience-bg: #ffffff;
+    --experience-text: var(--base-color-10);
+    --experience-sub-text: var(--base-color-30);
+    --experience-border: var(--base-color-90);
+    --experience-line: var(--base-color-60);
+
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    color: var(--experience-text);
+}
+
+.work_experience h2 {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.work_experience h2 span {
+    font-size: 13px;
+    color: var(--base-color-40);
+    margin-left: 8px;
+}
+
+
+/* ========================================
+   タイムライン全体
+======================================== */
+
+.experience_timeline {
+    width: 100%;
+}
+
+
+/* ========================================
+   会社グループ
+======================================== */
+
+.experience_company_group {
+    position: relative;
+
+    margin-bottom: 28px;
+    padding: 28px 32px;
+
+    background: var(--experience-bg);
+
+    border: 1px solid var(--experience-border);
+    border-radius: 14px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 12px rgba(40, 25, 70, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.experience_company_group:last-child {
+    margin-bottom: 0;
+}
+
+.experience_company_group:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(40, 25, 70, 0.13);
+}
+
+
+/* ========================================
+   会社ヘッダー
+======================================== */
+
+.experience_company_header {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 16px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--experience-border);
+}
+
+/* 会社アイコン */
+.experience_company_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: var(--base-color-90);
+    color: var(--base-color-40);
+
+    font-size: 20px;
+}
+
+/* 会社情報 */
+.experience_company_info {
+    min-width: 0;
+    text-align: left;
+}
+
+.experience_company_name {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--base-color-10);
+}
+
+/* 在籍期間 */
+.experience_company_period {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--experience-sub-text);
+}
+
+/* 在籍状態 */
+.experience_company_status {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.experience_company_status:empty {
+    display: none;
+}
+
+
+/* ========================================
+   履歴タイムライン
+======================================== */
+
+.experience_history {
+    position: relative;
+
+    margin-top: 24px;
+    margin-left: 12px;
+
+    padding-left: 36px;
+}
+
+/* タイムラインの縦線 */
+.experience_history::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    bottom: 12px;
+    left: 12px;
+
+    width: 2px;
+    background: var(--experience-line);
+}
+
+
+/* ========================================
+   履歴項目
+======================================== */
+
+.experience_item {
+    position: relative;
+    display: block;
+
+    margin-bottom: 28px;
+    padding: 0;
+
+    text-align: left;
+}
+
+.experience_item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   履歴アイコン
+======================================== */
+
+.experience_item_icon {
+    position: absolute;
+
+    top: 0;
+    left: -36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    border: 2px solid var(--base-color-60);
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: var(--base-color-40);
+
+    font-size: 12px;
+
+    box-sizing: border-box;
+    z-index: 1;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* ========================================
+   履歴内容
+======================================== */
+
+.experience_item_content {
+    min-width: 0;
+    text-align: left;
+}
+
+/* タイトル */
+.experience_item_title {
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    color: var(--base-color-10);
+}
+
+/* 種別ラベル */
+.experience_type {
+    display: inline-block;
+
+    padding: 4px 10px;
+    margin-bottom: 8px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+/* 期間 */
+.experience_item_period {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--experience-sub-text);
+}
+
+/* 説明文 */
+.experience_item_description {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--base-color-20);
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   経歴：種別ごとの色
+======================================== */
+
+/* 入社 */
+.experience_item_icon[data-type="join"] {
+    border-color: #72A77D;
+    background: #E4F1E7;
+    color: #477B53;
+}
+
+.experience_type[data-type="join"] {
+    background: #E4F1E7;
+    color: #477B53;
+}
+
+/* 退職 */
+.experience_item_icon[data-type="resignation"],
+.experience_item_icon[data-type="leave"] {
+    border-color: var(--base-color-50);
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+.experience_type[data-type="resignation"],
+.experience_type[data-type="leave"] {
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+/* 転職 */
+.experience_item_icon[data-type="job-change"] {
+    border-color: var(--base-color-analogus2-50);
+    background: var(--base-color-analogus2-90);
+    color: var(--base-color-analogus2-30);
+}
+
+.experience_type[data-type="job-change"] {
+    background: var(--base-color-analogus2-90);
+    color: var(--base-color-analogus2-30);
+}
+
+/* 開発 */
+.experience_item_icon[data-type="development"] {
+    border-color: var(--base-color-60);
+    background: var(--base-color-90);
+    color: var(--base-color-40);
+}
+
+.experience_type[data-type="development"] {
+    background: var(--base-color-90);
+    color: var(--base-color-30);
+}
+
+/* 研修 */
+.experience_item_icon[data-type="training"] {
+    border-color: var(--accent-color-50);
+    background: hsl(80, 40%, 92%);
+    color: var(--accent-color-40);
+}
+
+.experience_type[data-type="training"] {
+    background: hsl(80, 40%, 92%);
+    color: var(--accent-color-40);
+}
+
+/* 休職 */
+.experience_item_icon[data-type="leave-of-absence"] {
+    border-color: var(--base-color-analogus1-50);
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+.experience_type[data-type="leave-of-absence"] {
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+/* その他 */
+.experience_item_icon[data-type="other"] {
+    border-color: var(--base-color-analogus1-50);
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+.experience_type[data-type="other"] {
+    background: var(--base-color-analogus1-90);
+    color: var(--base-color-analogus1-40);
+}
+
+
+/* ========================================
+   履歴アイコンのホバー
+======================================== */
+
+.experience_item:hover .experience_item_icon {
+    background: var(--base-color-50);
+    color: #ffffff;
+}
+
+
+/* ========================================
+   現在の状況
+======================================== */
+
+.experience_current_status {
+    margin-top: 20px;
+
+    border: 1px solid var(--base-color-60);
+    background: var(--base-color-90);
+}
+
+/* 現在の状況アイコン */
+.experience_current_status .experience_company_icon {
+    background: var(--base-color-50);
+    color: #ffffff;
+}
+
+/* 現在の状況ステータス */
+.experience_current_status .experience_company_status {
+    background: var(--accent-color-60);
+    color: var(--base-color-10);
+}
+
+/* 現在の状況の説明 */
+.experience_current_status > .experience_item_description {
+    margin: 20px 0 20px 64px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   経歴：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .work_experience {
+        padding: 10px;
+    }
+
+    .experience_company_group {
+        padding: 20px 16px;
+        margin-bottom: 20px;
+    }
+
+    .experience_company_header {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .experience_company_icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .experience_company_name {
+        font-size: 16px;
+    }
+
+    .experience_company_status {
+        grid-column: 2;
+        justify-self: start;
+
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+
+    .experience_history {
+        margin-left: 8px;
+        padding-left: 32px;
+    }
+
+    .experience_history::before {
+        left: 10px;
+    }
+
+    .experience_item_icon {
+        left: -32px;
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .experience_item_title {
+        font-size: 15px;
+    }
+
+    .experience_item_period {
+        font-size: 12px;
+    }
+
+    .experience_item_description {
+        font-size: 13px;
+    }
+
+    .experience_current_status > .experience_item_description {
+        margin: 20px 0;
+    }
+}
+
+
+/* ========================================
+   Skillsページ
+======================================== */
+
+/* 概要エリア */
+.skills_overview_container {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 30px;
+}
+
+.skills_overview_item {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 25px 30px;
+
+    text-align: left;
+
+    border-left: 5px solid var(--base-color-50);
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        var(--base-color-90),
+        var(--base-color-80)
+    );
+
+    box-shadow: 0 3px 10px rgba(40, 25, 70, 0.08);
+}
+
+.skills_overview_item p {
+    margin: 0 0 15px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.skills_overview_item p:last-child {
+    margin-bottom: 0;
+    font-size: 13px;
+    color: var(--base-color-30);
+}
+
+.skills_overview_item strong {
+    color: var(--base-color-40);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   スキルセット全体
+======================================== */
+
+.skills_container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+    margin: 20px 0 30px;
+
+    border: none;
+}
+
+
+/* ========================================
+   スキルカード
+======================================== */
+
+.skills_item {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 18px 18px;
+
+    overflow: hidden;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--base-color-80);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(40, 25, 70, 0.10);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.skills_item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(40, 25, 70, 0.16);
+}
+
+
+/* ========================================
+   スキルカテゴリタイトル
+======================================== */
+
+.skills_item > p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 -18px 15px;
+    padding: 14px 18px;
+
+    background: linear-gradient(
+        135deg,
+        var(--base-color-40),
+        var(--base-color-50)
+    );
+
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* カテゴリアイコン */
+.skills_item .category_icon {
+    width: 25px;
+
+    color: #ffffff;
+    font-size: 20px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   スキルテーブル
+======================================== */
+
+.skills_item table {
+    width: 100%;
+
+    margin: 5px 0;
+
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.skills_item table tr {
+    position: relative;
+	background-color: var(--base-color-80);
+}
+
+/* テーブルセル */
+.skills_item table td,
+.skills_item table th {
+    padding: 11px 5px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    border-bottom: 1px solid var(--base-color-80);
+}
+
+/* スキル名 */
+.skills_item table td:first-child {
+    text-align: left;
+    padding-left: 8px;
+
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* 年数 */
+.skills_item table td:nth-child(2) {
+    color: var(--base-color-30);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* 行の背景色 */
+.skills_item table tr:nth-child(odd) td {
+    background-color: #FFFFFF;
+}
+
+.skills_item table tr:nth-child(even) td {
+    background-color: var(--base-color-analogus2-90);
+}
+
+/* マウスを乗せたとき */
+.skills_item table tr:hover td {
+    background-color: var(--base-color-80);
+}
+
+
+/* ========================================
+   テーブル内の分類見出し（B案）
+======================================== */
+
+.skills_item table th.table_header {
+    padding: 9px 14px;
+
+    background-color: transparent;
+    color: var(--base-color-30);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: left;
+    letter-spacing: 0.05em;
+
+    border: none;
+}
+
+/* 左側のアクセントライン */
+.skills_item table th.table_header::before {
+    content: "";
+    display: inline-block;
+
+    width: 4px;
+    height: 16px;
+
+    margin-right: 10px;
+
+    vertical-align: middle;
+
+    background-color: var(--base-color-50);
+    border-radius: 3px;
+}
+
+
+/* ========================================
+   スキル評価
+======================================== */
+
+.star_positive {
+    color: #EEAA00;
+
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -1px;
+}
+
+.star_negative {
+    color: var(--base-color-80);
+
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -1px;
+}
+
+
+/* ========================================
+   Skills：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 700px) {
+
+    .skills_container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .skills_overview_item {
+        padding: 20px;
+    }
+
+    .skills_item {
+        padding: 0 14px 14px;
+    }
+
+    .skills_item > p {
+        margin: 0 -14px 12px;
+        padding: 12px 14px;
+        font-size: 16px;
+    }
+
+    .skills_item table {
+        font-size: 12px;
+    }
+
+    .skills_item table td,
+    .skills_item table th {
+        padding: 10px 4px;
+    }
+
+    .skills_item table th.table_header {
+        padding: 9px 10px;
+    }
+}
+
+
+/* ========================================
+   Worksページ
+======================================== */
+
+.works_container {
+    margin: 10px;
+}
+
+.works_container p {
+    margin: 5px;
+}
+
+.works_container li {
+    margin-left: 2em;
+}
+
+
+/* ========================================
+   Contactページ
+======================================== */
+
+.contact_container {
+    width: 90%;
+    max-width: 700px;
+
+    margin: 20px auto 40px;
+
+    box-sizing: border-box;
+}
+
+/* 説明文 */
+.contact_intro {
+    margin-bottom: 25px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* フォーム */
+.contact_form {
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--base-color-80);
+    border-radius: 10px;
+
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 各入力項目 */
+.contact_form_item {
+    margin-bottom: 25px;
+}
+
+/* ラベル */
+.contact_form_item label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-weight: bold;
+    color: var(--base-color-20);
+}
+
+/* 必須ラベル */
+.contact_required {
+    display: inline-block;
+
+    margin-left: 8px;
+    padding: 2px 7px;
+
+    border-radius: 4px;
+
+    background-color: var(--base-color-50);
+    color: #ffffff;
+
+    font-size: 11px;
+}
+
+/* 入力欄・テキストエリア */
+.contact_form_item input,
+.contact_form_item textarea {
+    display: block;
+
+    width: 100%;
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--base-color-80);
+    border-radius: 5px;
+
+    background-color: #ffffff;
+    color: var(--base-color-10);
+
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* テキストエリア */
+.contact_form_item textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.7;
+}
+
+/* フォーカス時 */
+.contact_form_item input:focus,
+.contact_form_item textarea:focus {
+    outline: none;
+
+    border-color: var(--base-color-50);
+    box-shadow: 0 0 0 3px var(--base-color-90);
+}
+
+/* 送信ボタン */
+.contact_form_actions {
+    text-align: center;
+}
+
+.contact_form_actions button {
+    width: 200px;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    background-color: var(--base-color-50);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+}
+
+.contact_form_actions button:hover {
+    background-color: var(--base-color-40);
+    transform: translateY(-2px);
+}
+
+.contact_form_actions button:disabled {
+    background-color: var(--base-color-80);
+    cursor: wait;
+    transform: none;
+}
+
+/* 送信結果 */
+.contact_status {
+    margin-top: 20px;
+
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.contact_status.is-success {
+    color: #477B53;
+}
+
+.contact_status.is-error {
+    color: #c0392b;
+}
+
+/* 注意書き */
+.contact_note {
+    margin-top: 15px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--base-color-30);
+}
+
+/* スパム対策用の入力欄 */
+.contact_honeypot {
+    position: absolute;
+    left: -9999px;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   Contact：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .contact_container {
+        width: 95%;
+    }
+
+    .contact_form {
+        padding: 20px 15px;
+    }
+
+    .contact_form_actions button {
+        width: 100%;
+    }
+}
