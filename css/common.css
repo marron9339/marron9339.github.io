@@ -82,30 +82,25 @@ body {
     box-shadow: 0 3px 12px rgba(40, 25, 70, 0.12);
 }
 
-/* ヘッダー内部 */
 #header .header_inner {
     width: 100%;
 }
 
-/* 既存の左右領域 */
 #header .left,
 #header .right {
     display: none;
 }
 
-/* 中央領域 */
 #header .center {
     width: 100%;
     min-width: 0;
     margin: 0 auto;
 }
 
-/* リンク共通 */
 #header a {
     text-decoration: none;
 }
 
-/* サイトタイトル */
 #header #top-botton {
     display: flex;
     flex-direction: column;
@@ -127,7 +122,6 @@ body {
     transition: background 0.3s ease;
 }
 
-/* タイトルホバー */
 #header #top-botton:hover {
     background: linear-gradient(
         135deg,
@@ -136,7 +130,6 @@ body {
     );
 }
 
-/* サイト名 */
 #header #top-botton #title-text {
     margin: 0;
     color: #ffffff;
@@ -147,7 +140,6 @@ body {
     letter-spacing: 0.08em;
 }
 
-/* 英語サブタイトル */
 #header #top-botton p:not(#title-text) {
     margin-top: 5px;
     color: var(--base-color-90);
@@ -174,7 +166,6 @@ body {
     background-color: #ffffff;
 }
 
-/* メニュー一覧 */
 #header nav ul {
     display: flex;
     justify-content: center;
@@ -193,7 +184,6 @@ body {
     background: transparent;
 }
 
-/* メニュー項目 */
 #header nav li {
     flex: 1;
     min-width: 110px;
@@ -202,7 +192,6 @@ body {
     background: transparent;
 }
 
-/* メニューリンク */
 #header nav li a {
     display: flex;
     align-items: center;
@@ -229,20 +218,17 @@ body {
         transform 0.25s ease;
 }
 
-/* ホバー */
 #header nav li a:hover {
     background-color: var(--base-color-50);
     color: #ffffff;
     transform: translateY(-2px);
 }
 
-/* キーボード操作時 */
 #header nav li a:focus-visible {
     outline: 3px solid var(--accent-color-60);
     outline-offset: 3px;
 }
 
-/* スクロール時のナビゲーション固定 */
 #header nav.is-fixed {
     position: fixed;
     top: 0;
@@ -311,7 +297,6 @@ body {
     color: #ffffff;
 }
 
-/* フッター内部 */
 #footer .bottom_wrap {
     width: 100%;
     max-width: 1200px;
@@ -321,7 +306,6 @@ body {
     padding: 35px 20px 20px;
 }
 
-/* サイトタイトル */
 #footer .footer_title {
     text-align: center;
     margin-bottom: 25px;
@@ -340,7 +324,6 @@ body {
     letter-spacing: 0.15em;
 }
 
-/* フッターナビゲーション */
 #footer .footer_nav ul {
     display: flex;
     justify-content: center;
@@ -365,7 +348,6 @@ body {
     opacity: 0.7;
 }
 
-/* フッター最下部 */
 #footer .footer_bottom {
     display: flex;
     justify-content: space-between;
@@ -483,6 +465,41 @@ body {
 
 .contents_wraper {
     margin: 5px;
+}
+
+
+/* ========================================
+   スマートフォン表示対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .left,
+    .right {
+        display: none;
+        width: 0;
+        min-width: 0;
+    }
+
+    .center {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .container {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .contents_wraper {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        margin: 5px 0;
+    }
 }
 
 
@@ -633,6 +650,7 @@ body {
 
     width: 80%;
     max-width: 800px;
+    box-sizing: border-box;
 }
 
 .topic_box .box_title {
@@ -692,6 +710,7 @@ body {
     margin-left: 20px;
     display: inline-block;
     max-width: 100%;
+    box-sizing: border-box;
 }
 
 .card_link {
@@ -718,7 +737,9 @@ body {
     overflow: hidden;
 
     width: 100%;
+    min-width: 0;
     padding: 16px;
+    box-sizing: border-box;
 }
 
 .card_title {
@@ -733,11 +754,13 @@ body {
     text-align: left;
     font-weight: bold;
     overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .card_url {
     display: flex;
     align-items: center;
+    min-width: 0;
     margin-top: auto;
 }
 
@@ -775,6 +798,7 @@ body {
     width: 120px;
     height: 120px;
     flex-shrink: 0;
+    overflow: hidden;
 }
 
 .card_image {
@@ -782,9 +806,10 @@ body {
     top: 50%;
     left: 50%;
 
+    width: 100%;
+    height: 100%;
+
     object-fit: cover;
-    min-height: 100%;
-    min-width: 100%;
 
     transform: translate(-50%, -50%);
 }
@@ -799,7 +824,6 @@ body {
     padding-bottom: 50px;
 }
 
-/* トップページ紹介 */
 .home_intro {
     margin: 20px 0 55px;
     text-align: center;
@@ -817,7 +841,6 @@ body {
     line-height: 1.8;
 }
 
-/* リンクカード一覧 */
 .home_navigation {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -825,7 +848,6 @@ body {
     width: 100%;
 }
 
-/* カード本体 */
 .home_card {
     display: block;
     overflow: hidden;
@@ -848,7 +870,6 @@ body {
     box-shadow: 0 7px 18px rgba(40, 25, 70, 0.22);
 }
 
-/* 画像・タイトル表示部分 */
 .home_card_visual {
     position: relative;
 
@@ -868,7 +889,6 @@ body {
     );
 }
 
-/* カードごとの背景色 */
 .home_card_visual.career {
     background: linear-gradient(135deg, #819baf, #c4d5dc);
 }
@@ -889,7 +909,6 @@ body {
     background: linear-gradient(135deg, #b58e70, #e0c6a5);
 }
 
-/* 画像を設定した場合 */
 .home_card_visual img {
     position: absolute;
     inset: 0;
@@ -900,7 +919,6 @@ body {
     object-fit: cover;
 }
 
-/* タイトル */
 .home_card_title {
     position: relative;
     z-index: 1;
@@ -912,7 +930,6 @@ body {
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
-/* カード下部 */
 .home_card_caption {
     display: flex;
     align-items: center;
@@ -937,11 +954,11 @@ body {
     transform: translateX(5px);
 }
 
-/* キーボード操作時 */
 .home_card:focus-visible {
     outline: 3px solid var(--accent-color-60);
     outline-offset: 4px;
 }
+
 
 /* HOME：タブレット */
 @media screen and (max-width: 1000px) {
@@ -951,6 +968,7 @@ body {
         gap: 20px;
     }
 }
+
 
 /* HOME：スマートフォン */
 @media screen and (max-width: 600px) {
@@ -1142,7 +1160,6 @@ body {
     border-bottom: 1px solid var(--experience-border);
 }
 
-/* 会社アイコン */
 .experience_company_icon {
     display: flex;
     align-items: center;
@@ -1159,7 +1176,6 @@ body {
     font-size: 20px;
 }
 
-/* 会社情報 */
 .experience_company_info {
     min-width: 0;
     text-align: left;
@@ -1171,14 +1187,12 @@ body {
     color: var(--base-color-10);
 }
 
-/* 在籍期間 */
 .experience_company_period {
     margin-top: 5px;
     font-size: 13px;
     color: var(--experience-sub-text);
 }
 
-/* 在籍状態 */
 .experience_company_status {
     display: inline-block;
 
@@ -1211,7 +1225,6 @@ body {
     padding-left: 36px;
 }
 
-/* タイムラインの縦線 */
 .experience_history::before {
     content: "";
 
@@ -1288,7 +1301,6 @@ body {
     text-align: left;
 }
 
-/* タイトル */
 .experience_item_title {
     margin-bottom: 8px;
 
@@ -1299,7 +1311,6 @@ body {
     color: var(--base-color-10);
 }
 
-/* 種別ラベル */
 .experience_type {
     display: inline-block;
 
@@ -1315,14 +1326,12 @@ body {
     color: var(--base-color-30);
 }
 
-/* 期間 */
 .experience_item_period {
     margin-bottom: 8px;
     font-size: 13px;
     color: var(--experience-sub-text);
 }
 
-/* 説明文 */
 .experience_item_description {
     font-size: 14px;
     line-height: 1.8;
@@ -1338,7 +1347,6 @@ body {
    経歴：種別ごとの色
 ======================================== */
 
-/* 入社 */
 .experience_item_icon[data-type="join"] {
     border-color: #72A77D;
     background: #E4F1E7;
@@ -1350,7 +1358,6 @@ body {
     color: #477B53;
 }
 
-/* 退職 */
 .experience_item_icon[data-type="resignation"],
 .experience_item_icon[data-type="leave"] {
     border-color: var(--base-color-50);
@@ -1364,7 +1371,6 @@ body {
     color: var(--base-color-30);
 }
 
-/* 転職 */
 .experience_item_icon[data-type="job-change"] {
     border-color: var(--base-color-analogus2-50);
     background: var(--base-color-analogus2-90);
@@ -1376,7 +1382,6 @@ body {
     color: var(--base-color-analogus2-30);
 }
 
-/* 開発 */
 .experience_item_icon[data-type="development"] {
     border-color: var(--base-color-60);
     background: var(--base-color-90);
@@ -1388,7 +1393,6 @@ body {
     color: var(--base-color-30);
 }
 
-/* 研修 */
 .experience_item_icon[data-type="training"] {
     border-color: var(--accent-color-50);
     background: hsl(80, 40%, 92%);
@@ -1400,7 +1404,6 @@ body {
     color: var(--accent-color-40);
 }
 
-/* 休職 */
 .experience_item_icon[data-type="leave-of-absence"] {
     border-color: var(--base-color-analogus1-50);
     background: var(--base-color-analogus1-90);
@@ -1412,7 +1415,6 @@ body {
     color: var(--base-color-analogus1-40);
 }
 
-/* その他 */
 .experience_item_icon[data-type="other"] {
     border-color: var(--base-color-analogus1-50);
     background: var(--base-color-analogus1-90);
@@ -1446,19 +1448,16 @@ body {
     background: var(--base-color-90);
 }
 
-/* 現在の状況アイコン */
 .experience_current_status .experience_company_icon {
     background: var(--base-color-50);
     color: #ffffff;
 }
 
-/* 現在の状況ステータス */
 .experience_current_status .experience_company_status {
     background: var(--accent-color-60);
     color: var(--base-color-10);
 }
 
-/* 現在の状況の説明 */
 .experience_current_status > .experience_item_description {
     margin: 20px 0 20px 64px;
     line-height: 1.8;
@@ -1541,7 +1540,6 @@ body {
    Skillsページ
 ======================================== */
 
-/* 概要エリア */
 .skills_overview_container {
     width: 100%;
     box-sizing: border-box;
@@ -1665,7 +1663,6 @@ body {
     letter-spacing: 0.08em;
 }
 
-/* カテゴリアイコン */
 .skills_item .category_icon {
     width: 25px;
 
@@ -1693,10 +1690,9 @@ body {
 
 .skills_item table tr {
     position: relative;
-	background-color: var(--base-color-80);
+    background-color: var(--base-color-80);
 }
 
-/* テーブルセル */
 .skills_item table td,
 .skills_item table th {
     padding: 11px 5px;
@@ -1707,7 +1703,6 @@ body {
     border-bottom: 1px solid var(--base-color-80);
 }
 
-/* スキル名 */
 .skills_item table td:first-child {
     text-align: left;
     padding-left: 8px;
@@ -1716,14 +1711,12 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* 年数 */
 .skills_item table td:nth-child(2) {
     color: var(--base-color-30);
     font-size: 12px;
     white-space: nowrap;
 }
 
-/* 行の背景色 */
 .skills_item table tr:nth-child(odd) td {
     background-color: #FFFFFF;
 }
@@ -1732,7 +1725,6 @@ body {
     background-color: var(--base-color-analogus2-90);
 }
 
-/* マウスを乗せたとき */
 .skills_item table tr:hover td {
     background-color: var(--base-color-80);
 }
@@ -1757,7 +1749,6 @@ body {
     border: none;
 }
 
-/* 左側のアクセントライン */
 .skills_item table th.table_header::before {
     content: "";
     display: inline-block;
@@ -1841,6 +1832,8 @@ body {
 
 .works_container {
     margin: 10px;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .works_container p {
@@ -1865,14 +1858,12 @@ body {
     box-sizing: border-box;
 }
 
-/* 説明文 */
 .contact_intro {
     margin-bottom: 25px;
     line-height: 1.8;
     text-align: center;
 }
 
-/* フォーム */
 .contact_form {
     padding: 30px;
 
@@ -1884,12 +1875,10 @@ body {
     box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* 各入力項目 */
 .contact_form_item {
     margin-bottom: 25px;
 }
 
-/* ラベル */
 .contact_form_item label {
     display: block;
     margin-bottom: 8px;
@@ -1898,7 +1887,6 @@ body {
     color: var(--base-color-20);
 }
 
-/* 必須ラベル */
 .contact_required {
     display: inline-block;
 
@@ -1913,7 +1901,6 @@ body {
     font-size: 11px;
 }
 
-/* 入力欄・テキストエリア */
 .contact_form_item input,
 .contact_form_item textarea {
     display: block;
@@ -1933,14 +1920,12 @@ body {
     font-size: 15px;
 }
 
-/* テキストエリア */
 .contact_form_item textarea {
     resize: vertical;
     min-height: 150px;
     line-height: 1.7;
 }
 
-/* フォーカス時 */
 .contact_form_item input:focus,
 .contact_form_item textarea:focus {
     outline: none;
@@ -1949,7 +1934,6 @@ body {
     box-shadow: 0 0 0 3px var(--base-color-90);
 }
 
-/* 送信ボタン */
 .contact_form_actions {
     text-align: center;
 }
@@ -1986,7 +1970,6 @@ body {
     transform: none;
 }
 
-/* 送信結果 */
 .contact_status {
     margin-top: 20px;
 
@@ -2003,7 +1986,6 @@ body {
     color: #c0392b;
 }
 
-/* 注意書き */
 .contact_note {
     margin-top: 15px;
 
@@ -2013,7 +1995,6 @@ body {
     color: var(--base-color-30);
 }
 
-/* スパム対策用の入力欄 */
 .contact_honeypot {
     position: absolute;
     left: -9999px;
@@ -2041,5 +2022,146 @@ body {
 
     .contact_form_actions button {
         width: 100%;
+    }
+}
+
+
+/* ========================================
+   About・Works：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* ------------------------------------
+       Aboutページ全体
+    ------------------------------------ */
+
+    .about_container {
+        width: 100%;
+        min-width: 0;
+
+        margin: 10px 0;
+
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    /* プロフィールなどの横並び要素 */
+    .center_item {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        box-sizing: border-box;
+    }
+
+    /* プロフィールボックス */
+    #profile_box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    #profile_box img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #profile_box p {
+        overflow-wrap: anywhere;
+    }
+
+    /* 自身の強みなどのタイトル付きボックス */
+    .topic_box {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 2em 0;
+
+        box-sizing: border-box;
+    }
+
+    .topic_box p {
+        overflow-wrap: anywhere;
+        line-height: 1.8;
+    }
+
+    /* ------------------------------------
+       Worksページのリンクカード
+    ------------------------------------ */
+
+    .works_container {
+        width: 100%;
+        min-width: 0;
+
+        margin: 10px 0;
+        padding: 0 10px;
+
+        box-sizing: border-box;
+    }
+
+    .card_wrap {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        margin: 10px 0;
+
+        box-sizing: border-box;
+    }
+
+    .card_link {
+        display: flex;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        height: 110px;
+
+        box-sizing: border-box;
+    }
+
+    .card_content {
+        flex: 1;
+        min-width: 0;
+
+        padding: 12px;
+    }
+
+    .card_title {
+        font-size: 13px;
+        line-height: 1.4;
+
+        overflow-wrap: anywhere;
+    }
+
+    .card_url {
+        min-width: 0;
+    }
+
+    .card_url_text {
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    .card_image_wrap {
+        width: 100px;
+        height: 110px;
+
+        flex-shrink: 0;
+    }
+
+    .card_image {
+        width: 100%;
+        height: 100%;
     }
 }
